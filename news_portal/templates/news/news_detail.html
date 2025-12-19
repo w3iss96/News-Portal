@@ -1,0 +1,25 @@
+{% extends "default.html" %}
+{% load censor_tags %}
+
+{% block title %}{{ post.title|censor }}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ post.title|censor }}</h1>
+    <p><strong>Автор:</strong> {{ post.author.user.username }}</p>
+    <p><strong>Дата публикации:</strong> {{ post.created_at|date:"d.m.Y" }}</p>
+    <p><strong>Тип:</strong> {{ post.get_post_type_display }}</p>
+    <p><strong>Рейтинг:</strong> {{ post.rating }}</p>
+
+    <div>{{ post.content|censor }}</div>
+
+    <h3>Категории:</h3>
+    <ul>
+        {% for category in post.categories.all %}
+        <li>{{ category.name }}</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'news_list' %}">← Вернуться к списку новостей</a></p>
+</article>
+{% endblock %}
